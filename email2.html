@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <title>Laporan Masalah Kefahaman Website</title>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <script>
+    (function(){
+      emailjs.init("L1MvLZ82cREMhuHtU");
+    })();
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* RESET & BODY */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #f0f4f8, #e0e7ef);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 60px 20px;
+    }
+
+    /* HEADER LOGO */
+    .header { display: flex; justify-content: center; gap: 60px; margin-bottom: 40px; flex-wrap: wrap; }
+    .header img { height: 80px; object-fit: contain; }
+
+    /* CARD STYLE */
+    .card {
+      background: #fff;
+      padding: 40px 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.2); }
+
+    h2 { font-size: 28px; color: #2c3e50; margin-bottom: 15px; }
+    p { font-size: 16px; color: #555; margin-bottom: 30px; }
+
+    /* BUTTON */
+    .btn-primary {
+      background: linear-gradient(135deg, #007bff, #0056b3);
+      color: #fff;
+      border: none;
+      padding: 14px 28px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #0056b3, #003f88);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+
+    /* POPUP FORM */
+    #popupForm {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.9);
+      background: #fff;
+      padding: 40px 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+      width: 420px;
+      max-width: 90%;
+      z-index: 1000;
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+    #popupForm.show { display: block; opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    #popupForm h3 { font-size: 22px; color: #2c3e50; margin-bottom: 25px; }
+
+    /* FORM ELEMENT */
+    .form-group { position: relative; margin-bottom: 20px; }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 14px 40px 14px 14px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+    .form-group input:focus, .form-group textarea:focus { border-color: #007bff; outline: none; }
+    .form-group i {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #888;
+      font-size: 16px;
+    }
+
+    /* BUTTON GROUP */
+    .btn-group { text-align: right; }
+    .btn-group button {
+      padding: 10px 20px;
+      font-size: 14px;
+      border-radius: 8px;
+      margin-left: 10px;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-cancel { background: #ccc; color: #333; transition: all 0.3s ease; }
+    .btn-cancel:hover { background: #aaa; }
+
+    /* OVERLAY */
+    #overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      z-index: 900;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    #overlay.show { display: block; opacity: 1; }
+
+    /* RESPONSIVE */
+    @media (max-width: 500px){
+      .header { gap: 20px; }
+      .card { padding: 30px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER LOGO -->
+  <div class="header">
+    <img src="https://previews.dropbox.com/p/thumb/ACuLbK5DOAUToAigH5FT4i1Zww3CIGk5kd4zjPGQ2TrEQotiDX3GKGZOkbUuXSjS1BOYWFC5dZtsCTbpR0KbxtFBbIZmgKEsHPhnUis91txXqHNhD2WF7fBvke32KrTkyP6u0LOLyfCcFisPgR8xbCm6jyDLWcMyuLptdPx_fvcYk0wfvj77bGNFfEYnwi_2i4WaONvSehdN4GMPLC-86H6YcLnmht002SAfb8drmJEo30GtSH5rjGSOYluJUL5Gmmo4dooZFe_99PyRwN4Y9pCOfcmtmFzceC_KlOWXTbUf0g/p.jpeg"  alt="Logo Brand">
+    <img src="https://previews.dropbox.com/p/thumb/ACvwxYXCj82coBQkCj1hqxPO3X6platdO9ifNgXpKThTMU6Dxyqg2XEr6EUSsR5UEjIS3-WWOAaTewPnzTjjKv3Dslpaa-jhAtjeoWmiUIF8OXYBCsuZ61en13Ao_G5mocq_g1mIxLFIEGXPyRjdH1FKgZHbT5ReWCLSotJU42GL9AUHQqOLJwffn2J5a3276ASJGQWaHOu-nlCZQ_ZiybI9nxv4vIrNv7MxDK8vJVkKrIJyDewlyxV1VYCAXc93394Rl9-iNJ7Kcvkc0_QskQrZ2K9tUPCQzVlsFRUab_h0iA/p.jpeg" alt="Logo Autorictor">
+  </div>
+
+  <!-- CARD -->
+  <div class="card">
+    <h2>Laporkan Masalah Kefahaman Website</h2>
+    <p>Jika anda menghadapi kesukaran memahami setup, graf, atau fungsi di website ini, sila klik butang di bawah untuk menghantar laporan. Laporan anda akan diterima terus ke email kami.</p>
+    <button class="btn-primary" onclick="openForm()">📩 Hantar Laporan</button>
+  </div>
+
+  <!-- OVERLAY -->
+  <div id="overlay" onclick="closeForm()"></div>
+
+  <!-- POPUP FORM -->
+  <div id="popupForm">
+    <h3>Borang Laporan Masalah</h3>
+    <form id="laporanForm">
+      <div class="form-group">
+        <label>Nama:</label>
+        <input type="text" name="nama" placeholder="Masukkan nama penuh" required>
+        <i class="fa fa-user"></i>
+      </div>
+      <div class="form-group">
+        <label>Email:</label>
+        <input type="email" name="email" placeholder="Masukkan email anda" required>
+        <i class="fa fa-envelope"></i>
+      </div>
+      <div class="form-group">
+        <label>Masalah:</label>
+        <textarea name="mesej" rows="4" placeholder="Contoh: sukar faham setup, graf, atau fungsi website" required></textarea>
+        <i class="fa fa-comment"></i>
+      </div>
+      <div class="btn-group">
+        <button type="button" class="btn-cancel" onclick="closeForm()">Batal</button>
+        <button type="submit" class="btn-primary">Hantar</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- FONT AWESOME ICONS -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+  <script>
+    function openForm() {
+      document.getElementById("popupForm").classList.add("show");
+      document.getElementById("overlay").classList.add("show");
+    }
+
+    function closeForm() {
+      document.getElementById("popupForm").classList.remove("show");
+      document.getElementById("overlay").classList.remove("show");
+      setTimeout(() => {
+        document.getElementById("popupForm").style.display = "none";
+        document.getElementById("overlay").style.display = "none";
+      }, 300);
+    }
+
+    document.getElementById("laporanForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      emailjs.sendForm("service_lu1x3di", "template_1magife", this)
+      .then(function(){
+        alert("✅ Laporan berjaya dihantar!");
+        closeForm();
+        document.getElementById("laporanForm").reset();
+      }, function(error){
+        alert("❌ Gagal hantar laporan: " + JSON.stringify(error));
+      });
+    });
+  </script>
+
+</body>
+</html>
